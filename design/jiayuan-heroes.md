@@ -1,6 +1,6 @@
 # 《家园攻防战》英雄设计研究
 
-Starfuse Tactics 设计参考 · 第一版　｜　[首批英雄卡牌设计](roster-v1.md) · [交互图鉴](roster-v1.html)
+Starfuse Tactics 设计参考 · 第一版　｜　[数值体系研究](jiayuan-balance.md) · [交互推演](jiayuan-balance.html) · [首批英雄卡牌设计](roster-v1.md) · [交互图鉴](roster-v1.html)
 
 **最值得先试的是让玩家通过站位改变对手的行动。** 比如毒瓶怪人决定危险区域在哪里，工程师的炮台影响敌人往哪里走，魅惑魔女影响他们在原地停留多久。换掉其中一张卡，仍有机会用别的英雄补上同一种作用。[阵容案例][阵容]
 

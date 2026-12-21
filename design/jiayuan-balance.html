@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>《家园攻防战》数值推演 · Starfuse Tactics</title>
+<style>
+:root{--ink:#192d36;--paper:#faf8f2;--muted:#52656c;--teal:#11675e;--gold:#ecb94f;--line:#d7dfda;--warn:#984019}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1030px;margin:auto;padding:25px clamp(15px,4vw,42px) 45px}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:16px;font-size:13px}
+brand-mark{font-weight:850;letter-spacing:.12em;color:var(--teal)}
+a{color:var(--teal);text-underline-offset:4px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,4vw,39px);line-height:1.25;letter-spacing:-.04em;margin:26px 0 7px}
+h2{font-size:22px;line-height:1.4}
+h3{font-size:16px}
+p,footer{color:var(--muted);font-size:14px}
+nav{display:flex;gap:5px;margin:23px 0 16px}
+button,select{font:inherit;font-size:15px;color:var(--ink);border:1px solid var(--line);background:white;border-radius:9px;min-height:44px;padding:6px 14px;cursor:pointer}
+button:hover{border-color:var(--teal)}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+:focus-visible{outline:3px solid #158679;outline-offset:3px}
+[hidden]{display:none!important}
+.sheet{background:white;padding:clamp(16px,3vw,30px);border:1px solid var(--line);border-radius:17px}
+.intro{margin:7px 0 20px;max-width:760px}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px;align-items:start}
+.metrics{background:var(--ink);color:#fff;border-radius:13px;padding:19px 21px;margin-bottom:18px}
+.metrics p{color:#dce9e9}
+.metrics b{display:block;font-size:31px;letter-spacing:-.02em;color:#ffda81;line-height:1.45}
+small,.small{color:var(--muted);font-size:13px}
+label{display:block;margin-bottom:11px;cursor:pointer;font-size:15px}
+select{display:block;width:100%;margin-top:5px}
+input{accent-color:var(--teal);cursor:pointer;vertical-align:middle}
+input[type=checkbox]{width:18px;height:18px;margin:0 7px 2px 0}
+input[type=range]{display:block;width:100%;margin:10px 0;height:18px}
+output{font-weight:700;color:var(--teal)}
+.bars{margin:18px 0 14px}
+.bar{display:grid;grid-template-columns:42px 1fr 31px;align-items:center;gap:8px;font-weight:600;font-size:14px;margin:16px 0}
+.bar>strong{text-align:right}
+.rail{height:24px;display:flex;border-radius:4px;background:#f0f2ee;position:relative}
+.rail i{display:block;background:#207a70;border-radius:3px 0 0 3px}
+.rail em{background:var(--gold);border-radius:0 3px 3px 0}
+.rail:after{content:"";position:absolute;left:80%;height:36px;top:-6px;border-left:2px dashed #973e1a}
+.legend{display:flex;flex-wrap:wrap;gap:5px 13px;color:var(--muted);font-size:13px}
+.dot:before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--c)}
+.line{color:var(--warn)}
+.note{border-top:1px solid var(--line);margin-top:20px;padding-top:15px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0 18px}
+.chips button{padding:4px 11px;font-size:14px}
+.stat{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding:10px 0;font-size:14px;gap:6px}
+.stat b{font-size:18px;text-align:right}
+.tag{display:inline-block;background:#eef5f2;color:var(--teal);border-radius:4px;font-size:13px;padding:3px 8px}
+#info{margin-top:14px}
+#hint{margin-top:12px}
+footer{margin-top:18px}
+footer button{font-size:13px;min-height:37px}
+@media(max-width:700px){main{padding-top:15px}.grid{grid-template-columns:1fr;gap:15px}nav button{flex:1;padding:6px 2px;font-size:14px}h2{font-size:19px}.metrics{padding:14px 17px}.metrics b{font-size:27px}.bar{grid-template-columns:39px 1fr 22px;gap:6px}.sheet{padding:16px}.intro{margin-bottom:12px}.stat b{font-size:16px}}
+</style>
+</head>
+<body>
+<main>
+<header><brand-mark>STARFUSE TACTICS</brand-mark><a href="jiayuan-balance.md">研究文档 ↗</a></header>
+<h1>《家园攻防战》数值推演</h1>
+<p>基于 2025 年公开卡面与对局录像。修改假设即可查看结果，所有计算仅用于设计研究。</p>
+<nav aria-label="推演场景">
+<button aria-controls="budget" aria-pressed="true">成型节奏</button>
+<button aria-controls="merge" aria-pressed="false">合成收益</button>
+<button aria-controls="shield" aria-pressed="false">速射与护盾</button>
+<button aria-controls="poison" aria-pressed="false">毒区伤害</button>
+</nav>
+<section class="sheet" id="budget">
+<h2>最早哪一轮有机会合出六星？</h2>
+<p class="intro">同星二合一，六星需要 32 份一星材料。假定所有召唤都能用于合成。取消勾选可模拟赠兵与目标不相容。</p>
+<div class="grid">
+<div>
+<div class="row"><h3>累计可用材料</h3><small>每份折合一名一星兵</small></div>
+<div id="bars" class="bars"></div>
+<div class="legend"><span class="dot" style="--c:#207a70">召唤</span><span class="dot" style="--c:#ecb94f">可用赠兵</span><span class="line">┊ 六星门槛 32</span></div>
+</div>
+<div>
+<div class="metrics" aria-live="polite"><p>理论最早达到门槛</p><b id="earliest"></b><p id="margin"></p></div>
+<label><input type="checkbox" id="gift3" checked>第 3 轮选到可用的三星兵（4 份）</label>
+<label><input type="checkbox" id="gift5" checked>第 5 轮选到可用的四星兵（8 份）</label>
+<label>第 2 轮召唤资源假设
+<select id="r2"><option value="3">30 点 · 3 次</option><option value="4" selected>40 点 · 4 次（录像推算）</option><option value="5">50 点 · 5 次</option></select></label>
+</div></div>
+<p class="note">每次召唤 10 点。第 1 至 6 轮预算采用 30、约 40、40、50、50、60。未计出售、专精额外赠兵或特殊合成。达到门槛只表示总量足够，实际还需牌型相容。<a href="https://www.taptap.cn/moment/625486965386513399">前期录像</a> · <a href="https://www.taptap.cn/moment/679355273109833173">中后期录像</a></p>
+</section>
+<section class="sheet" id="merge" hidden>
+<h2>留两张，还是合成一张？</h2>
+<p class="intro">选一张卡面做一星基准。假定攻击、生命按上一级乘算，逐次增加 90%、100%、140%。四星以上缺少可靠样本。</p>
+<div class="grid">
+<div>
+<label>卡面样本 · 25 名英雄，盾卫有两个等级<select id="hero"></select></label>
+<h3>同星合成</h3>
+<div class="chips" id="starset"><button value="1" aria-pressed="false">一升二</button><button value="2" aria-pressed="true">二升三</button><button value="3" aria-pressed="false">三升四</button></div>
+<label><input type="checkbox" id="even" checked>偶数强化 · 偶数星攻血额外乘 1.45</label>
+<div id="sample"></div>
+</div>
+<div>
+<div class="metrics" aria-live="polite"><p>合成后相对两张原卡的攻血合计</p><b id="delta"></b><p id="mergeTip"></p></div>
+<div class="stat"><span>原两张合计攻击</span><b id="atkOld"></b></div>
+<div class="stat"><span>合成后攻击</span><b id="atkNew"></b></div>
+<div class="stat"><span>原两张合计生命</span><b id="hpOld"></b></div>
+<div class="stat"><span>合成后生命</span><b id="hpNew"></b></div>
+<p id="info"></p>
+</div></div>
+<p class="note">保留小数用于对照，实际取整规则未知。合成可腾出一格，也会少一个独立施法者。未计算技能成长、受击回能和目标分配。<a href="https://www.taptap.cn/moment/625486965386513399">00:14–17 合成提示</a> · <a href="https://shouyou.3dmgame.com/gl/557695.html">增益卡面</a></p>
+</section>
+<section class="sheet" id="shield" hidden>
+<h2>下一箭到达时，护盾还在吗？</h2>
+<p class="intro">7 级神射攻击 1540，速度 1.2。7 级铁壁受伤后护盾 1572，持续 0.7 秒。只研究第一箭触发满盾之后的下一箭。</p>
+<div class="grid">
+<div>
+<h3>攻速场景 · 单独生效</h3>
+<div class="chips" id="speeds"><button value="0" aria-pressed="true">基础</button><button value="15" aria-pressed="false">啦啦队员 +15%</button><button value="32" aria-pressed="false">巨星 +32%</button><button value="100" aria-pressed="false">神射技能 +100%</button></div>
+<label>攻击加成　<output id="up"></output><input id="attack" type="range" min="0" max="50" value="0" step="1"></label>
+<p>可试 20%，模拟虔诚祭司的开场加攻。假定箭矢等间隔命中、中间无人破盾、无防御或其他减伤。</p>
+</div>
+<div>
+<div class="metrics" aria-live="polite"><p>下一箭命中前的盾状态</p><b id="shieldState"></b><p id="interval"></p></div>
+<div class="stat"><span>名义单箭伤害</span><b id="shot"></b></div>
+<div class="stat"><span>本箭被盾吸收</span><b id="stopped"></b></div>
+<div class="stat"><span>本箭穿过护盾的伤害</span><b id="hit"></b></div>
+</div></div>
+<p class="note">基础攻速提高约 19.05% 时，命中间隔恰好为 0.7 秒。过期和命中同时发生的处理顺序、仅打盾能否重新触发护盾均未知。<a href="https://shouyou.3dmgame.com/gl/557715.html">金卡样本</a> · <a href="https://shouyou.3dmgame.com/gl/557699.html">祭司样本</a> · <a href="https://www.taptap.cn/moment/625486965386513399">啦啦队员 00:45</a></p>
+</section>
+<section class="sheet" id="poison" hidden>
+<h2>控在毒区里，多吃几跳？</h2>
+<p class="intro">3 级毒瓶怪人倒下后留下 3×3 毒区，持续 7 秒，每 0.5 秒造成 1650 点伤害。假设目标从毒区生成时就在范围内。</p>
+<div class="grid">
+<div>
+<label>原本停留　<output id="stayOut"></output><input id="stay" type="range" min="0" max="7" step="0.5" value="1"></label>
+<label>额外留住　<output id="extraOut"></output><input id="extra" type="range" min="0" max="7" step="0.5" value="2"></label>
+<label>相同停留时长的敌人数　<output id="peopleOut"></output><input id="people" type="range" min="1" max="9" value="1"></label>
+<label><input type="checkbox" id="instant">模拟生成瞬间额外结算一次</label>
+</div>
+<div>
+<div class="metrics" aria-live="polite"><p>多留住目标带来的总伤害增量</p><b id="bonus"></b><p id="ticks"></p></div>
+<div class="stat"><span>单人原始伤害</span><b id="raw"></b></div>
+<div class="stat"><span>单人延长后伤害</span><b id="held"></b></div>
+<div class="stat"><span>所有目标延长后合计</span><b id="total"></b></div>
+<p id="hint"></p>
+</div></div>
+<p class="note">默认在 0.5 秒时首跳，计入停留终点，最多 14 跳。切换选项可检验多一次首跳的影响。实际首末跳、过量伤害和多个毒区的叠加待核实。<a href="https://shouyou.3dmgame.com/gl/557282.html">毒瓶怪人卡面</a></p>
+</section>
+<footer><span>历史样本与假设推算 · 离线可用</span><button id="reset">重置所有条件</button></footer>
+</main>
+<script>
+const samples = [["射手","普通",1,840,4200,1.2,4,"A","00:43"],
+  ["盾卫","普通",1,840,19800,0.5,1,"B","01:08"],
+  ["步兵","普通",3,1180,15900,0.9,1,"B","00:21"],
+  ["盾卫","普通",4,960,22800,0.5,1,"A","00:39"],
+  ["暗影刺客","精英",3,1820,4400,1,1,"A","00:38"],
+  ["毒瓶怪人","精英",3,700,6600,0.4,1,"毒瓶","图鉴"],
+  ["骷髅战士","精英",3,1460,8800,0.8,1,"A","00:25"],
+  ["赏金猎人","精英",3,1920,17800,0.7,1,"蓝卡","蓝卡"],
+  ["电力小子","精英",3,1620,14500,0.45,3,"A","00:33"],
+  ["啦啦队员","精英",3,1420,8750,1,1,"A","00:45"],
+  ["治愈精灵","精英",4,1040,8500,1,3,"A","00:47"],
+  ["无畏骑士","英雄",5,2160,21200,0.6,1,"紫卡","紫卡"],
+  ["僵尸","英雄",5,2360,20200,0.5,1,"紫卡","紫卡"],
+  ["尖刺卫士","英雄",5,1400,22600,0.5,1,"紫卡","紫卡"],
+  ["虔诚祭司","英雄",5,1920,8500,1,3,"紫卡","紫卡"],
+  ["魅惑魔女","英雄",5,2160,11700,1,2,"紫卡","紫卡"],
+  ["工程师","英雄",5,4920,29400,0.3,10,"紫卡","紫卡"],
+  ["百变小子","英雄",5,1120,13800,0.4,1,"百变","图鉴"],
+  ["国王","传说",7,1750,25200,0.9,1,"国王","图鉴"],
+  ["神射","传说",7,1540,9100,1.2,4,"金卡","金卡"],
+  ["铁壁","传说",7,4880,23300,0.4,1,"金卡","金卡"],
+  ["劫数","传说",7,3000,23400,0.8,2,"金卡","金卡"],
+  ["巨星","传说",7,1520,14400,1,3,"金卡","金卡"],
+  ["轰隆隆","传说",7,2200,11200,1.1,1,"金卡","金卡"],
+  ["剑仙","传说",7,1280,14960,1.1,2,"金卡","金卡"],
+  ["剧毒","传说",7,1627,14000,1.2,3,"A","00:42"]];
+const links = {"A":"https://www.taptap.cn/moment/625486965386513399","B":"https://www.taptap.cn/moment/643495294926850718","金卡":"https://shouyou.3dmgame.com/gl/557715.html","紫卡":"https://shouyou.3dmgame.com/gl/557699.html","蓝卡":"https://shouyou.3dmgame.com/gl/557711.html","毒瓶":"https://shouyou.3dmgame.com/gl/557282.html","百变":"https://shouyou.3dmgame.com/gl/557278.html","国王":"https://shouyou.3dmgame.com/gl/557276.html"};
+const el = id => document.getElementById(id);
+const put = (id, value) => el(id).textContent = value;
+const value = id => Number(el(id).value);
+const fmt = n => n.toLocaleString('zh-CN', { maximumFractionDigits: 3 });
+function choose(group, button) {
+  group.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+}
+function selected(id) {
+  return Number(el(id).querySelector('[aria-pressed="true"]').value);
+}
+function budget() {
+  let paid = 0, gifts = 0, first = 0, fifth = 0;
+  el('bars').replaceChildren();
+  [3,value('r2'),4,5,5,6].forEach((num,i) => {
+    const round = i + 1;
+    paid += num;
+    if (round === 3 && el('gift3').checked) gifts += 4;
+    if (round === 5 && el('gift5').checked) gifts += 8;
+    const sum = paid + gifts;
+    if (round === 5) fifth = sum;
+    if (!first && sum >= 32) first = round;
+    const bar = document.createElement('div');
+    bar.className = 'bar';
+    bar.innerHTML = '<span>第'+round+'轮</span><div class="rail"><i style="width:'+paid*2.5+'%"></i><em style="width:'+gifts*2.5+'%"></em></div><strong>'+sum+'</strong>';
+    el('bars').appendChild(bar);
+  });
+  put('earliest',first ? '第 '+first+' 轮' : '前六轮不足');
+  put('margin','第 5 轮共有 '+fifth+' 份，'+(fifth === 32 ? '恰好达到门槛' : fifth < 32 ? '还差 '+(32-fifth)+' 份' : '最多可分出 '+(fifth-32)+' 份给其他路线'));
+}
+samples.forEach(([name,quality,lv],i) => el('hero').add(new Option(name+' · '+quality+' '+lv+' 级', i)));
+function merge() {
+  const [name,quality,lv,atk,hp,speed,range,source,time] = samples[value('hero')];
+  const s = selected('starset');
+  const factor = star => [0,1,1.9,3.8,9.12][star] * (el('even').checked && star%2===0 ? 1.45 : 1);
+  const before = 2*factor(s), after = factor(s+1), delta = (after/before-1)*100;
+  put('delta',Math.abs(delta)<0.001 ? '持平' : (delta>0?'+':'')+fmt(Number(delta.toFixed(1)))+'%');
+  put('mergeTip',fmt(before)+' → '+fmt(after)+' 倍一星面板');
+  put('atkOld',fmt(atk*before)); put('hpOld',fmt(hp*before));
+  put('atkNew',fmt(atk*after)); put('hpNew',fmt(hp*after));
+  put('info','合成材料共 '+2**s+' 份一星。攻击和生命分别计算，假设二者按相同比例成长。');
+  el('sample').innerHTML='<span class="tag">'+name+' · '+lv+' 级</span> <a class="small" href="'+links[source]+'">查看来源 · '+time+'</a><p>攻击 '+fmt(atk)+'　生命 '+fmt(hp)+'<br>速度 '+speed+'　射程 '+range+'</p>';
+}
+function shield() {
+  const gap = 1/(1.2*(1+selected('speeds')/100));
+  const damage = 1540*(1+value('attack')/100);
+  const blocked = gap<0.7 ? Math.min(1572,damage) : 0;
+  put('up','+'+value('attack')+'%');
+  put('shieldState',gap<0.7?'护盾仍在':'护盾已结束');
+  put('interval','间隔 '+gap.toFixed(3)+' 秒，'+(gap<0.7?'比过期早 ':'比过期晚 ')+Math.abs(0.7-gap).toFixed(3)+' 秒');
+  put('shot',fmt(damage)); put('stopped',fmt(blocked)); put('hit',fmt(damage-blocked));
+}
+function poison() {
+  const stay = value('stay'), extra = value('extra'), people = value('people');
+  const count = t => Math.floor(Math.min(t,7)*2) + Number(el('instant').checked);
+  const base = count(stay), held = count(stay+extra);
+  put('stayOut',stay+' 秒'); put('extraOut',extra+' 秒'); put('peopleOut',people+' 人');
+  put('ticks','每人 '+base+' → '+held+' 跳，有效停留 '+Math.min(stay+extra,7)+' 秒');
+  put('bonus','+'+fmt((held-base)*1650*people)); put('raw',fmt(base*1650));
+  put('held',fmt(held*1650)); put('total',fmt(held*1650*people));
+  put('hint', stay+extra>7?'超过毒区寿命的 '+(stay+extra-7)+' 秒没有额外伤害。':'假设所有目标存活到停留结束，未计算减伤。');
+}
+function refresh() {budget();merge();shield();poison()}
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+  choose(b.parentNode,b);
+  document.querySelectorAll('section').forEach(s => s.hidden = s.id!==b.getAttribute('aria-controls'));
+});
+document.querySelectorAll('.chips button').forEach(b => b.onclick = () => {choose(b.parentNode,b);refresh()});
+document.querySelectorAll('select,input').forEach(node => node.addEventListener('input',refresh));
+function reset() {
+  document.querySelectorAll('input').forEach(node=>{
+    if (node.type==='checkbox') node.checked=node.defaultChecked;
+    else node.value=node.defaultValue;
+  });
+  el('hero').value=samples.findIndex(x=>x[0]==='神射');
+  el('r2').value='4';
+  choose(el('starset'),el('starset').querySelector('[value="2"]'));
+  choose(el('speeds'),el('speeds').querySelector('[value="0"]'));
+  refresh();
+}
+el('reset').onclick=reset;
+reset();
+</script>
+</body>
+</html>
