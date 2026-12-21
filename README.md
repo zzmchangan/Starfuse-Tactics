@@ -12,6 +12,12 @@
 
 [产品需求文档](需求.txt) · [3D 战斗参考图](preview/starfuse-3d-battle-concept.png) · [参考图生成说明](preview/starfuse-3d-battle-concept.md)
 
+## 卡牌设计与阵容研究
+
+- [首批 24 张英雄卡牌设计](design/roster-v1.md) 收录英雄能力、搭配、克制与 12 套候选阵容。
+- [交互式英雄图鉴](design/roster-v1.html) 支持按机制搜索、查看布阵和切换反制示例。在 GitHub 文件页选择 **Download raw file**，用浏览器打开下载的 HTML 即可离线查看。
+- [《家园攻防战》英雄设计研究](design/jiayuan-heroes.md) 按出处整理角色称呼、技能与阵容案例，并列出值得在本项目中验证的设计问题。
+
 ## 圣骑士 · 3D 英雄样板
 
 [资源目录与制作规范](art/paladin/) · [15 秒演示视频](art/paladin/preview/Paladin.mp4) · [交互预览 HTML](art/paladin/Paladin.html) · [完整资源包 ZIP](art/Starfuse-Paladin-v1.zip)
