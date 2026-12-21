@@ -1,0 +1,81 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>圣骑士 · Starfuse Tactics</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fff7dd;background:#111727;font:15px/1.5 "Microsoft YaHei UI","PingFang SC",sans-serif;--gold:#ffd47e;--line:#e0b3645e;--ink:#101828}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;touch-action:manipulation}button:focus-visible{outline:2px solid white;outline-offset:3px}
+main{display:grid;grid-template-columns:1fr clamp(310px,26vw,440px);height:100vh;height:100dvh;min-height:655px;overflow:hidden}
+.stage{position:relative;isolation:isolate;background:#dfa158 url(@@grove@@) 50% 50%/cover no-repeat;overflow:hidden;box-shadow:inset 0 0 25px #37202040}
+.stage:before,.stage:after{position:absolute;inset:0;pointer-events:none;content:""}
+.stage:before{background:linear-gradient(180deg,#24171ec7,transparent 17%,transparent 70%,#29110b60 85%,#261722e8);z-index:-1}
+.stage:after{background:radial-gradient(ellipse at center,transparent 50%,#31120630 100%);z-index:0}
+.stage canvas{position:absolute;top:0;left:0;width:100%;height:calc(100% - 72px);cursor:grab;touch-action:none;z-index:0}
+.stage canvas:active{cursor:grabbing}
+header,.toolbar,.angle,.tray{position:absolute;z-index:3;display:flex;align-items:center;gap:12px}
+header{left:28px;top:26px;color:#fff4cd;font:700 20px/1.06 Georgia,serif;letter-spacing:2.4px;text-shadow:0 2px 5px #240f0a8c;pointer-events:none}
+header small{display:block;font:600 10px/1.2 Georgia,serif;letter-spacing:5.8px;margin-top:5px}
+.mark{height:45px;width:39px;filter:drop-shadow(0 1px 4px #622b08)}
+.toolbar{right:25px;top:25px;gap:8px}
+.toolbar button,.angle,.tray{background:linear-gradient(175deg,#243047ec,#0a1325f2);border:1px solid #e1bb78a1;box-shadow:0 3px 12px #411d1c33,inset 0 0 0 2px #0002}
+.toolbar button{width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.angle,.tray{left:50%;transform:translateX(-50%)}
+.angle{bottom:110px;border-radius:100px;padding:4px;gap:3px;font-size:13px;white-space:nowrap}
+.angle button{padding:6px 16px;border-radius:22px;letter-spacing:1px}
+.angle button.on,.tiers button.on{color:var(--ink);background:linear-gradient(#fff1be,#e9af52);font-weight:bold}
+.tray{width:min(760px,94%);bottom:20px;gap:0;padding:5px;border-radius:16px}
+.tray button{padding:8px 0 6px;display:flex;flex:1;align-items:center;justify-content:center;flex-direction:column;gap:4px;font-size:13px;border:1px solid transparent;border-radius:11px}
+.tray button svg{width:24px;height:24px}
+.tray button.on{border-color:#e3b571;color:#ffda86;background:linear-gradient(#514438,#332c31)}
+button:hover{filter:brightness(1.2)}.tray button:hover,.toolbar button:hover{color:var(--gold)}
+aside{position:relative;isolation:isolate;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 13%,#233354,#101726 90%);border-left:2px solid #d8ac66;box-shadow:0 0 22px #0b070b70;z-index:4;min-height:0}
+.splash{display:block;width:100%;flex:1;min-height:125px;position:relative;overflow:hidden}
+.splash img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:50% 20%}
+.splash:after{position:absolute;inset:0;content:"";background:linear-gradient(transparent 55%,#162138)}
+.splash span{position:absolute;top:20px;right:18px;z-index:4;border:1px solid var(--line);padding:6px 12px;background:#0d1527cc;color:#f8deaa;font-size:12px;border-radius:30px}
+.info{position:relative;margin-top:-49px;padding:0 clamp(20px,2vw,38px) 24px;z-index:1}
+.name{display:flex;align-items:center;gap:12px}
+.avatar{display:block;border-radius:50%;border:2px solid #ffda89;height:62px;width:62px;box-shadow:0 3px 12px #101625aa}
+h1{margin:0;font:700 clamp(30px,2.6vw,44px)/1.1 "Microsoft Yahei",sans-serif;letter-spacing:4px;text-shadow:0 3px 5px #101626aa}
+.eyebrow{font:600 11px/1.1 Georgia,serif;letter-spacing:3.3px;color:var(--gold);margin-top:7px}
+.role{margin-left:auto;padding:4px 10px;border:1px solid var(--line);border-radius:5px;color:#f7d598;font-size:13px}
+.tiers{margin:23px 0 20px;display:flex;gap:8px}
+.tiers button{flex:1;letter-spacing:3px;line-height:34px;border:1px solid var(--line);border-radius:6px;color:#dbb882;background:#0a111f66}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding:5px 0 22px}
+.stats div+div{border-left:1px solid #58607966}
+.stats small{display:block;font-size:13px;color:#b6bdd2;margin-bottom:6px}
+.stats b{font:700 25px/1.1 Georgia,serif}
+.skill{display:flex;text-align:left;align-items:center;gap:13px;padding:20px 0;width:100%;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.skill img{border-radius:10px;width:58px;height:58px;border:1px solid #edc074}
+.skill b{font-size:17px;color:var(--gold)}.skill p{font-size:13px;line-height:1.7;color:#d6dbeb;margin:5px 0 0}
+.gallery{display:flex;justify-content:space-between;gap:7px;margin-top:20px}.gallery button{font-size:13px;color:#dbc69f}
+dialog{width:min(1150px,95vw);padding:0;border:1px solid #e2bf84;background:#111726;color:white;border-radius:15px}
+dialog::backdrop{background:#080a14d9}dialog img{width:100%;height:min(77vh,900px);object-fit:contain;display:block}
+dialog form{display:flex;align-items:center;justify-content:space-between;padding:10px 19px}dialog button{font-size:22px}
+@media(max-height:750px){.info{padding-bottom:15px}.skill{padding:14px 0}.tiers{margin:16px 0}.gallery{margin-top:13px}.stats{padding:0 0 15px}.angle{bottom:98px}.tray{bottom:13px}}
+@media(max-width:830px){
+main{display:block;min-height:0;height:auto;overflow:visible}.stage{height:70dvh;min-height:465px;max-height:780px}.stage canvas{height:calc(100% - 74px)}
+header{left:14px;top:14px;font-size:15px}.mark{height:37px;width:28px}header small{letter-spacing:3.4px;font-size:9px}.toolbar{top:12px;right:12px;gap:5px}.toolbar button{width:34px;height:34px}
+.angle{bottom:83px;font-size:12px}.angle button{padding:4px 12px}.tray{bottom:10px;width:96%;padding:3px}.tray button{font-size:11px;padding:6px 0 4px}.tray button svg{height:20px}
+aside{border-left:0;border-top:1px solid #e1bb78}.info{margin:0;padding:18px 18px 26px}.splash{display:none}.name img{width:46px;height:46px}.name{gap:10px;width:48%}h1{font-size:22px;letter-spacing:1px}.eyebrow{font-size:9px;letter-spacing:2px}.role{display:none}
+.tiers{width:44%;margin:0;position:absolute;top:22px;right:15px;gap:4px}.tiers button{font-size:12px;letter-spacing:1px}
+.stats{padding:18px 0 15px}.stats b{font-size:20px}.stats small{font-size:12px;display:inline;margin-right:7px}
+.skill{padding:13px 0}.skill img{height:48px;width:48px}
+}
+body.film main{display:block;height:100vh;min-height:0}body.film .stage{height:100%;max-height:none;min-height:0}body.film canvas{height:100%}body.film :is(.toolbar,.angle,.tray,aside,header){display:none}
+</style></head>
+<body><main>
+<section class="stage" aria-label="圣骑士 3D 模型">
+<header><svg class="mark" viewBox="0 0 40 50" stroke="none"><path d="M20 2L25 18 39 23 25 29 20 48 15 29 1 23 15 18Z" fill="#ffc45c" stroke="#ffdf95"/><path d="M20 2L20 23 1 23 15 18Z M39 23H20V48L25 29Z" fill="#fff4c8" stroke="none"/><path d="M20 16L25 23 20 30 15 23Z" fill="#1956ad" stroke="#ffe7ab"/></svg><div>STARFUSE<small>TACTICS</small></div></header>
+<div class="toolbar"><button id="sound" aria-label="音效"></button><button id="pause" aria-label="暂停"></button><button id="reset" title="重置视角" aria-label="重置视角"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7"/></svg></button></div>
+<canvas id="view" aria-label="拖动可旋转模型，滚轮可缩放"></canvas>
+<nav class="angle"><button data-v="front" class="on">正面</button><button data-v="back">背面</button><button data-v="board">棋盘俯视</button><button data-v="turn">环绕</button></nav><div class="tray"></div>
+</section>
+<aside><button class="splash" data-art="card"><img src="@@card@@" alt="圣骑士秋林卡面"><span>查看原画 ⤢</span></button>
+<div class="info"><div class="name"><img class="avatar" src="@@avatar@@" alt="头像"><div><h1>圣骑士</h1><div class="eyebrow">PALADIN</div></div><span class="role">坦克</span></div>
+<div class="tiers"><button data-tier="1" class="on" aria-label="一星">★</button><button data-tier="2" aria-label="二星">★★</button><button data-tier="3" aria-label="三星">★★★</button></div>
+<div class="stats"><div><small>生命</small><b id="hp">540</b></div><div><small>攻击</small><b id="atk">28</b></div><div><small>攻击间隔</small><b>1.1s</b></div></div>
+<button class="skill"><img src="@@aegis@@" alt="圣光壁垒"><div><b>圣光壁垒</b><p>为自己与周围友军施加护盾，自身获得双倍护盾。</p></div></button>
+<div class="gallery"><button data-art="card">卡面</button><button data-art="turnaround">三视图</button><button data-art="avatar">头像</button><button data-art="aegis">技能图标</button></div></div></aside>
+</main>
+<dialog><form method="dialog"><b>圣骑士</b><button aria-label="关闭">×</button></form><img alt="美术资源"></dialog>
+<script>window.KIT=@@kit@@</script><script>@@code@@</script></body></html>

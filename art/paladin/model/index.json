@@ -1,0 +1,132 @@
+[
+  {
+    "model": "Sword",
+    "triangles": 368,
+    "bytes": 19536
+  },
+  {
+    "model": "Shield",
+    "triangles": 1788,
+    "bytes": 57596
+  },
+  {
+    "model": "paladin-1",
+    "triangles": 19128,
+    "bytes": 1027692,
+    "bones": 26,
+    "clips": [
+      [
+        "Idle",
+        2.4
+      ],
+      [
+        "Walk",
+        0.8
+      ],
+      [
+        "Slash",
+        1.1
+      ],
+      [
+        "Block",
+        0.94
+      ],
+      [
+        "Aegis",
+        1.92
+      ],
+      [
+        "Hit",
+        0.48
+      ],
+      [
+        "Victory",
+        2.1
+      ],
+      [
+        "Fall",
+        1.36
+      ]
+    ]
+  },
+  {
+    "model": "paladin-2",
+    "triangles": 19500,
+    "bytes": 1048524,
+    "bones": 26,
+    "clips": [
+      [
+        "Idle",
+        2.4
+      ],
+      [
+        "Walk",
+        0.8
+      ],
+      [
+        "Slash",
+        1.1
+      ],
+      [
+        "Block",
+        0.94
+      ],
+      [
+        "Aegis",
+        1.92
+      ],
+      [
+        "Hit",
+        0.48
+      ],
+      [
+        "Victory",
+        2.1
+      ],
+      [
+        "Fall",
+        1.36
+      ]
+    ]
+  },
+  {
+    "model": "paladin-3",
+    "triangles": 19628,
+    "bytes": 1058648,
+    "bones": 26,
+    "clips": [
+      [
+        "Idle",
+        2.4
+      ],
+      [
+        "Walk",
+        0.8
+      ],
+      [
+        "Slash",
+        1.1
+      ],
+      [
+        "Block",
+        0.94
+      ],
+      [
+        "Aegis",
+        1.92
+      ],
+      [
+        "Hit",
+        0.48
+      ],
+      [
+        "Victory",
+        2.1
+      ],
+      [
+        "Fall",
+        1.36
+      ]
+    ]
+  }
+]

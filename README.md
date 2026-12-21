@@ -12,6 +12,12 @@
 
 [产品需求文档](需求.txt) · [3D 战斗参考图](preview/starfuse-3d-battle-concept.png) · [参考图生成说明](preview/starfuse-3d-battle-concept.md)
 
+## 圣骑士 · 3D 英雄样板
+
+[资源目录与制作规范](art/paladin/) · [15 秒演示视频](art/paladin/preview/Paladin.mp4) · [交互预览 HTML](art/paladin/Paladin.html) · [完整资源包 ZIP](art/Starfuse-Paladin-v1.zip)
+
+在 GitHub 文件页下载 `Paladin.html`，用支持 WebGL 2 的浏览器打开，即可离线旋转模型、切换三个星级和八个动作，从棋盘俯视角查看「圣光壁垒」。这套样板独立于下方的 2D Demo。
+
 ## 离线试玩
 
 打开 [云巅战棋-手机版.html](云巅战棋-手机版.html)，在 GitHub 文件页选择 **Download raw file** 下载，再用浏览器打开。这一个文件就包含全部脚本和美术素材，可以单独复制到手机。文件管理器的静态预览可能无法运行脚本，请使用支持本地 HTML 的浏览器。
