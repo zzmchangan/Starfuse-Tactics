@@ -8,6 +8,10 @@
   <img src="preview/buff.png" width="30%" alt="回合间选择增益">
 </p>
 
+正式版计划支持竖屏 1v1 对战，采用 3D 俯视视角。上图为当前 2D Demo 的实机截图。
+
+[产品需求文档](需求.txt) · [3D 战斗参考图](preview/starfuse-3d-battle-concept.png) · [参考图生成说明](preview/starfuse-3d-battle-concept.md)
+
 ## 离线试玩
 
 打开 [云巅战棋-手机版.html](云巅战棋-手机版.html)，在 GitHub 文件页选择 **Download raw file** 下载，再用浏览器打开。这一个文件就包含全部脚本和美术素材，可以单独复制到手机。文件管理器的静态预览可能无法运行脚本，请使用支持本地 HTML 的浏览器。
